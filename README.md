@@ -67,30 +67,6 @@ To add one: open the LineWise popup → **Private Repositories** → paste a
 LineWise collects nothing: no analytics, no tracking, no server. Your *Viewed* state stays on
 GitHub; LineWise only reads it. Full details in [PRIVACY.md](PRIVACY.md).
 
-## Development 🛠️
-
-No build step. Edit the files, then click reload on `chrome://extensions/`.
-
-```
-manifest.json
-popup/            settings popup
-scripts/
-  settings.js     defaults and storage
-  selectors.js    every GitHub selector and text pattern (start here when GitHub changes its page)
-  route.js        detects PR "Files changed" pages and in-page navigation
-  progress.js     pure progress maths (unit-tested)
-  sources.js      line counts: page data, then page headers, then GitHub's API
-  viewed.js       reads GitHub's Viewed checkboxes
-  render-bar.js   the progress bar
-  render-tree.js  the file tree strikethrough
-  main.js         wiring and render loop
-styles/content.css
-tests/            node --test tests/
-```
-
-To build the Chrome Web Store package, zip `manifest.json`, `images/icon-*.png` (16, 32, 48, 128),
-`popup/`, `scripts/` and `styles/` with `manifest.json` at the root of the zip.
-
 ## Contributing 🤝
 
 Issues and pull requests are welcome on the [issues page](https://github.com/art3mes/Linewise/issues).
