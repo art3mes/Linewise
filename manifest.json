@@ -1,0 +1,38 @@
+{
+  "name": "LineWise for GitHub",
+  "manifest_version": 3,
+  "version": "1.0",
+  "author": "art3mes",
+  "description": "See GitHub pull request review progress by lines of code, not files, and strike through files you've marked as viewed.",
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "48": "images/icon-48.png",
+    "128": "images/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": [
+        "scripts/settings.js",
+        "scripts/selectors.js",
+        "scripts/route.js",
+        "scripts/progress.js",
+        "scripts/sources.js",
+        "scripts/viewed.js",
+        "scripts/render-bar.js",
+        "scripts/render-tree.js",
+        "scripts/main.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "LineWise Settings"
+  },
+  "permissions": [
+    "storage"
+  ]
+}

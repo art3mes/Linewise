@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LineWise Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <img src="../images/icon-48.png" alt="LineWise Logo">
+      <h1>LineWise</h1>
+    </div>
+    <div class="status">
+      <span class="status-indicator"></span>
+      <span id="status-text">Active on GitHub</span>
+    </div>
+  </div>
+
+  <div class="subtitle">
+    Review the lines, not just the files.
+  </div>
+
+  <!-- Shown only when the current tab is a PR "Files changed" page -->
+  <div class="summary" id="summary" hidden>
+    <div class="summary-top">
+      <span class="summary-title">This pull request</span>
+      <span class="summary-percent" id="summary-percent">0%</span>
+    </div>
+    <div class="summary-track"><div class="summary-fill" id="summary-fill"></div></div>
+    <div class="summary-detail" id="summary-detail"></div>
+  </div>
+
+  <div class="settings-list">
+    <!-- Progress bar toggle -->
+    <div class="setting-item">
+      <div class="setting-info">
+        <h3>Line Progress Bar</h3>
+        <p>Show review progress weighted by lines of code next to GitHub's "files viewed" counter.</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="progressBar" checked>
+        <span class="slider round"></span>
+      </label>
+    </div>
+
+    <!-- Count mode -->
+    <div class="setting-item setting-column">
+      <div class="setting-info">
+        <h3>Count Lines As</h3>
+        <p>Which lines make up the total. Hover the bar on GitHub to see both numbers.</p>
+      </div>
+      <div class="segmented" role="radiogroup" aria-label="Count lines as">
+        <input type="radio" name="countMode" id="modeChanges" value="changes" checked>
+        <label for="modeChanges">Added + deleted</label>
+        <input type="radio" name="countMode" id="modeAdditions" value="additions">
+        <label for="modeAdditions">Added only</label>
+      </div>
+    </div>
+
+    <!-- Strikethrough toggle -->
+    <div class="setting-item">
+      <div class="setting-info">
+        <h3>Strike Viewed Files</h3>
+        <p>Cross out a file's name in the file tree once you mark it as viewed.</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="strikethrough" checked>
+        <span class="slider round"></span>
+      </label>
+    </div>
+
+    <!-- Dim toggle -->
+    <div class="setting-item">
+      <div class="setting-info">
+        <h3>Dim Viewed Files</h3>
+        <p>Fade viewed files in the file tree so what's left stands out.</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="dimViewed" checked>
+        <span class="slider round"></span>
+      </label>
+    </div>
+
+    <!-- Token (advanced) -->
+    <details class="setting-item advanced">
+      <summary>
+        <div class="setting-info">
+          <h3>Private Repositories <span class="badge">Optional</span></h3>
+          <p>Large private PRs load in pieces. A read-only token lets LineWise count every file.</p>
+        </div>
+      </summary>
+      <div class="token-body">
+        <input type="password" id="token" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+        <div class="token-actions">
+          <button type="button" id="tokenSave">Save</button>
+          <button type="button" id="tokenClear" class="secondary">Clear</button>
+          <span id="tokenStatus" class="token-status"></span>
+        </div>
+        <p class="hint">
+          Use a fine-grained token with read-only <b>Pull requests</b> access. It's stored only in this
+          browser and sent only to api.github.com.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <div class="footer">
+    <p>Changes apply instantly. <span id="version"></span></p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

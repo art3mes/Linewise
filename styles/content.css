@@ -1,0 +1,93 @@
+/* LineWise content styles. Uses GitHub's Primer CSS variables so it follows
+   light, dark, dimmed and high-contrast themes automatically. */
+
+/* ---------- F2: file tree strikethrough ---------- */
+.zr-label.zr-viewed {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--fgColor-muted, #59636e);
+}
+
+.zr-dim {
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+
+.zr-dim:hover,
+.zr-dim:focus-within,
+.zr-dim[aria-selected="true"],
+.zr-dim[aria-current="true"] {
+  opacity: 0.85;
+}
+
+/* ---------- F1: progress bar ---------- */
+.zr-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 12px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--fgColor-muted, #59636e);
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: default;
+}
+
+.zr-bar-track {
+  position: relative;
+  display: inline-block;
+  width: 120px;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bgColor-neutral-muted, rgba(175, 184, 193, 0.2));
+  box-shadow: inset 0 0 0 1px var(--borderColor-muted, rgba(208, 215, 222, 0.7));
+}
+
+.zr-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-radius: inherit;
+  background: var(--fgColor-success, #1a7f37);
+  transition: width 0.25s ease;
+}
+
+.zr-bar-label {
+  font-variant-numeric: tabular-nums;
+}
+
+.zr-bar.zr-complete .zr-bar-label {
+  color: var(--fgColor-success, #1a7f37);
+  font-weight: 600;
+}
+
+.zr-bar.zr-complete .zr-bar-label::before {
+  content: "\2713  ";
+}
+
+.zr-bar.zr-approx .zr-bar-fill {
+  opacity: 0.75;
+}
+
+/* Fallback when GitHub's toolbar slot isn't found: a floating pill. */
+.zr-bar.zr-floating {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--overlay-bgColor, var(--bgColor-default, #ffffff));
+  border: 1px solid var(--borderColor-default, #d1d9e0);
+  box-shadow: var(--shadow-floating-small, 0 6px 12px rgba(37, 41, 46, 0.15));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zr-bar-fill,
+  .zr-dim {
+    transition: none;
+  }
+}

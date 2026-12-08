@@ -1,0 +1,387 @@
+/* Forked from ZenChess's popup, recoloured for GitHub. */
+:root {
+  --zr-dark: #24292f;
+  --zr-green: #2da44e;
+  --zr-green-glow: #2da44e;
+}
+
+body {
+  width: 340px;
+  background-color: #f2f2f2;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+.header {
+  background-color: var(--zr-dark);
+  color: #ffffff;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 4px solid var(--zr-green);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 28px;
+  height: 28px;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.status-indicator {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--zr-green);
+  box-shadow: 0 0 4px var(--zr-green-glow);
+  transition: background-color 0.3s ease;
+}
+
+#status-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: #c9d1d9;
+  white-space: nowrap;
+}
+
+.subtitle {
+  text-align: center;
+  padding: 12px 10px 0;
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+}
+
+/* ---------- PR summary card ---------- */
+.summary {
+  margin: 12px 16px 0;
+  padding: 12px 16px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid var(--zr-green);
+}
+
+.summary[hidden] {
+  display: none;
+}
+
+.summary-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.summary-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2c2c2c;
+}
+
+.summary-percent {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--zr-green);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e6e8eb;
+  overflow: hidden;
+}
+
+.summary-fill {
+  height: 100%;
+  width: 0;
+  background: var(--zr-green);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.summary-detail {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #777;
+  line-height: 1.4;
+}
+
+/* ---------- settings ---------- */
+.settings-list {
+  padding: 12px 16px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.setting-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+}
+
+.setting-column {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.setting-info {
+  flex-grow: 1;
+  padding-right: 12px;
+}
+
+.setting-info h3 {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  color: #2c2c2c;
+  font-weight: 600;
+}
+
+.setting-info p {
+  margin: 0;
+  font-size: 11px;
+  color: #777;
+  line-height: 1.4;
+}
+
+/* Switch Styles (same as ZenChess) */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .3s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider {
+  background-color: var(--zr-green);
+}
+
+input:focus-visible + .slider {
+  box-shadow: 0 0 0 2px rgba(45, 164, 78, 0.4);
+}
+
+input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+.slider.round {
+  border-radius: 24px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* Segmented control */
+.segmented {
+  display: flex;
+  background: #eef0f2;
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented label {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.segmented input:checked + label {
+  background: #ffffff;
+  color: var(--zr-dark);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.segmented input:focus-visible + label {
+  outline: 2px solid rgba(45, 164, 78, 0.5);
+}
+
+/* Advanced: token */
+.advanced {
+  display: block;
+}
+
+.advanced summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.advanced summary::-webkit-details-marker {
+  display: none;
+}
+
+.advanced summary::after {
+  content: "\25B8";
+  color: #999;
+  font-size: 12px;
+  transition: transform 0.15s ease;
+}
+
+.advanced[open] summary::after {
+  transform: rotate(90deg);
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #666;
+  background: #eef0f2;
+  border-radius: 10px;
+  padding: 1px 6px;
+  vertical-align: middle;
+}
+
+.token-body {
+  margin-top: 12px;
+}
+
+.token-body input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  font-size: 12px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.token-body input:focus {
+  outline: none;
+  border-color: var(--zr-green);
+  box-shadow: 0 0 0 2px rgba(45, 164, 78, 0.25);
+}
+
+.token-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.token-actions button {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(27, 31, 36, 0.15);
+  background: var(--zr-green);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.token-actions button.secondary {
+  background: #f6f8fa;
+  color: #24292f;
+}
+
+.token-status {
+  font-size: 11px;
+  color: #777;
+}
+
+.token-status.ok {
+  color: var(--zr-green);
+}
+
+.token-status.error {
+  color: #cf222e;
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #777;
+  line-height: 1.4;
+}
+
+.footer {
+  text-align: center;
+  padding: 8px 16px 16px;
+  font-size: 11px;
+  color: #999;
+}
+
+.footer p {
+  margin: 0;
+}
