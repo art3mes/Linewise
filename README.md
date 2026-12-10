@@ -10,7 +10,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0-3fb950" alt="Version 1.0">
+  <a href="https://chromewebstore.google.com/detail/linewise-for-github/jmiclkldokbleohpmdlapfdoahgdcfog"><img src="https://img.shields.io/chrome-web-store/v/jmiclkldokbleohpmdlapfdoahgdcfog?label=Chrome%20Web%20Store&color=3fb950" alt="Chrome Web Store"></a>
+  <img src="https://img.shields.io/chrome-web-store/users/jmiclkldokbleohpmdlapfdoahgdcfog?color=3fb950" alt="Users">
   <img src="https://img.shields.io/badge/manifest-v3-blue" alt="Manifest V3">
   <img src="https://img.shields.io/badge/data%20collected-none-success" alt="No data collected">
 </p>
@@ -39,7 +40,7 @@ when you've reviewed 2% of the code. LineWise shows the real number.
 
 ## Installation 🚀
 
-**Chrome Web Store:** coming soon.
+**Chrome Web Store:** [Install LineWise for GitHub](https://chromewebstore.google.com/detail/linewise-for-github/jmiclkldokbleohpmdlapfdoahgdcfog) (one click, no setup).
 
 **From source:**
 
