@@ -1,6 +1,7 @@
 // F1: the line-weighted progress bar.
-// Sits in GitHub's PR toolbar next to "N / M files viewed" when that slot exists,
-// otherwise floats as a small pill in the bottom-right corner.
+// Sits right before GitHub's own "N / M files viewed" counter, laid out the same way
+// (text on top, bar underneath). Falls back to the start of the PR toolbar, then to a
+// small floating pill in the bottom-right corner.
 ZR.bar = (function () {
     let root = null;
     let lastKey = '';
@@ -13,22 +14,57 @@ ZR.bar = (function () {
         root.setAttribute('aria-valuemin', '0');
         root.setAttribute('aria-valuemax', '100');
         root.innerHTML =
-            '<span class="zr-bar-track"><span class="zr-bar-fill"></span></span>' +
-            '<span class="zr-bar-label"></span>';
+            '<span class="zr-bar-label"></span>' +
+            '<span class="zr-bar-track"><span class="zr-bar-fill"></span></span>';
         return root;
     }
 
+    // The block holding GitHub's "N / M files viewed" text and its progress bar:
+    // the deepest element with that text, widened only while its parent holds exactly
+    // the same text (so we stop before the row that also has "Review changes").
+    function githubCounterBlock() {
+        const scope = document.querySelector(ZR.SEL.toolbar) || document.body;
+        let leaf = null;
+        for (const el of scope.querySelectorAll('span, div, summary, button, a')) {
+            if (el.closest('[data-linewise]')) continue;
+            const text = el.textContent || '';
+            if (text.length > 80 || !ZR.PATTERNS.filesViewed.test(text)) continue;
+            if (!leaf || leaf.contains(el)) leaf = el;
+        }
+        if (!leaf) return null;
+        const norm = (el) => (el.textContent || '').replace(/\s+/g, '');
+        let block = leaf;
+        while (block.parentElement && block.parentElement !== scope &&
+               norm(block.parentElement) === norm(block) &&
+               !block.parentElement.matches(ZR.SEL.barSlotClassic)) {
+            block = block.parentElement;
+        }
+        return block;
+    }
+
+    function place(cls, parent, before) {
+        root.classList.toggle('zr-floating', cls === 'floating');
+        if (root.parentElement !== parent || root.nextElementSibling !== before) {
+            parent.insertBefore(root, before);
+        }
+    }
+
+    let cachedBlock = null;
+
     function mount() {
         if (!root) build();
+        // Already sitting right before GitHub's counter: nothing to do.
+        if (cachedBlock && cachedBlock.isConnected && root.nextElementSibling === cachedBlock) return;
+        const block = cachedBlock = githubCounterBlock();
+        if (block && block.parentElement) {
+            place('inline', block.parentElement, block);
+            return;
+        }
         const slot = document.querySelector(ZR.SEL.barSlotClassic);
         if (slot) {
-            if (root.parentElement !== slot) {
-                root.classList.remove('zr-floating');
-                slot.prepend(root);
-            }
-        } else if (root.parentElement !== document.body) {
-            root.classList.add('zr-floating');
-            document.body.appendChild(root);
+            place('inline', slot, slot.firstChild);
+        } else {
+            place('floating', document.body, null);
         }
     }
 

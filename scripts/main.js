@@ -17,7 +17,8 @@
 
     function render() {
         const ctx = ZR.route.current();
-        if (!ctx) {
+        // Master switch off, or not a PR files page: remove everything and stop watching.
+        if (!ctx || ZR.settings.enabled === false) {
             deactivate();
             return;
         }

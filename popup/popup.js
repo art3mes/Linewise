@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const DEFAULTS = {
+        enabled: true,
         progressBar: true,
         strikethrough: true,
         dimViewed: true,
@@ -11,6 +12,10 @@ document.addEventListener('DOMContentLoaded', () => {
         strikethrough: document.getElementById('strikethrough'),
         dimViewed: document.getElementById('dimViewed')
     };
+    const master = document.getElementById('enabled');
+    const masterHint = document.getElementById('master-hint');
+    const featureList = document.getElementById('feature-list');
+    const summaryCard = document.getElementById('summary');
     const modeInputs = document.querySelectorAll('input[name="countMode"]');
     const statusIndicator = document.querySelector('.status-indicator');
     const statusText = document.getElementById('status-text');
@@ -22,9 +27,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ---------- settings ----------
     chrome.storage.sync.get(DEFAULTS, (result) => {
+        master.checked = result.enabled;
         for (const [key, el] of Object.entries(toggles)) el.checked = result[key];
         modeInputs.forEach((input) => { input.checked = input.value === result.countMode; });
         updateStatus();
+    });
+
+    // Master switch: the individual toggles keep their values, so turning
+    // LineWise back on restores exactly what the user had before.
+    master.addEventListener('change', () => {
+        chrome.storage.sync.set({ enabled: master.checked });
+        updateStatus();
+        if (master.checked) setTimeout(loadSummary, 300);
     });
 
     for (const [key, el] of Object.entries(toggles)) {
@@ -44,7 +58,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function updateStatus() {
-        const anyActive = Object.values(toggles).some((el) => el.checked);
+        const on = master.checked;
+        featureList.classList.toggle('is-off', !on);
+        featureList.querySelectorAll('input, button').forEach((el) => { el.disabled = !on; });
+        masterHint.textContent = on
+            ? 'On. Turn off to hide everything LineWise adds to GitHub.'
+            : 'Off. Nothing is shown on GitHub. Your settings below are kept.';
+        if (!on) summaryCard.hidden = true;
+
+        const anyActive = on && Object.values(toggles).some((el) => el.checked);
         if (anyActive) {
             statusIndicator.style.backgroundColor = '#2da44e';
             statusIndicator.style.boxShadow = '0 0 4px #2da44e';

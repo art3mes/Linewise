@@ -2,7 +2,8 @@
 var ZR = window.ZR || (window.ZR = {});
 
 ZR.DEFAULT_SETTINGS = {
-    progressBar: true,       // F1: line-weighted progress bar
+    enabled: true,           // master switch: off hides everything LineWise adds
+    progressBar: true,      // F1: line-weighted progress bar
     strikethrough: true,     // F2: strike viewed files in the file tree
     dimViewed: true,         // also fade viewed files in the tree
     countMode: 'changes'     // 'changes' = additions + deletions, 'additions' = additions only

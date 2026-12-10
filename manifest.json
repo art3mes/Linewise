@@ -1,7 +1,7 @@
 {
   "name": "LineWise for GitHub",
   "manifest_version": 3,
-  "version": "1.0",
+  "version": "1.1",
   "author": "art3mes",
   "description": "See GitHub pull request review progress by lines of code, not files, and strike through files you've marked as viewed.",
   "icons": {

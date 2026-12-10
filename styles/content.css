@@ -21,13 +21,17 @@
 }
 
 /* ---------- F1: progress bar ---------- */
+/* Same shape as GitHub's own "N / M files viewed": text on top, thin bar underneath. */
 .zr-bar {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-right: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 4px;
+  min-width: 140px;
+  margin-right: 16px;
   font-size: 12px;
-  line-height: 20px;
+  line-height: 16px;
   color: var(--fgColor-muted, #59636e);
   white-space: nowrap;
   vertical-align: middle;
@@ -36,9 +40,9 @@
 
 .zr-bar-track {
   position: relative;
-  display: inline-block;
-  width: 120px;
-  height: 8px;
+  display: block;
+  width: 100%;
+  height: 6px;
   border-radius: 999px;
   overflow: hidden;
   background: var(--bgColor-neutral-muted, rgba(175, 184, 193, 0.2));
@@ -78,8 +82,8 @@
   bottom: 20px;
   z-index: 100;
   margin: 0;
-  padding: 6px 12px;
-  border-radius: 999px;
+  padding: 8px 14px;
+  border-radius: 12px;
   background: var(--overlay-bgColor, var(--bgColor-default, #ffffff));
   border: 1px solid var(--borderColor-default, #d1d9e0);
   box-shadow: var(--shadow-floating-small, 0 6px 12px rgba(37, 41, 46, 0.15));

@@ -20,6 +20,7 @@ ZR.SEL = {
 
     // Toolbar area where GitHub shows "N / M files viewed" (classic).
     barSlotClassic: '.pr-review-tools',
+    toolbar: '.pr-toolbar, .diffbar, [class*="PullRequestFilesToolbar"], [class*="toolbar" i]',
 
     // "Files changed" counter on the PR tabs.
     fileCountCounter: '#files_tab_counter, a[href$="/files"] .Counter, a[href$="/changes"] .Counter',

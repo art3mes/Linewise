@@ -31,7 +31,21 @@
     <div class="summary-detail" id="summary-detail"></div>
   </div>
 
-  <div class="settings-list">
+  <!-- Master switch: turns every LineWise feature on or off at once -->
+  <div class="master-wrap">
+    <div class="setting-item master">
+      <div class="setting-info">
+        <h3>LineWise</h3>
+        <p id="master-hint">On. Turn off to hide everything LineWise adds to GitHub.</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="enabled" checked aria-label="Turn LineWise on or off">
+        <span class="slider round"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="settings-list" id="feature-list">
     <!-- Progress bar toggle -->
     <div class="setting-item">
       <div class="setting-info">
