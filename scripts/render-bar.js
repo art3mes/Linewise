@@ -19,22 +19,43 @@ ZR.bar = (function () {
         return root;
     }
 
-    // The block holding GitHub's "N / M files viewed" text and its progress bar:
-    // the deepest element with that text, widened only while its parent holds exactly
-    // the same text (so we stop before the row that also has "Review changes").
-    function githubCounterBlock() {
-        const scope = document.querySelector(ZR.SEL.toolbar) || document.body;
-        let leaf = null;
-        for (const el of scope.querySelectorAll('span, div, summary, button, a')) {
-            if (el.closest('[data-linewise]')) continue;
-            const text = el.textContent || '';
-            if (text.length > 80 || !ZR.PATTERNS.filesViewed.test(text)) continue;
-            if (!leaf || leaf.contains(el)) leaf = el;
+    // Subtrees that never hold the counter; skipping them keeps the scan cheap on big diffs.
+    const SKIP = 'table, pre, code, script, style, textarea, template, svg, [data-linewise], .js-file-content';
+
+    // The deepest element whose text reads "N / M files viewed". Walks text nodes
+    // (the numbers may sit in their own spans) across the whole page, because the
+    // toolbar's markup differs between GitHub's views and its A/B experiments.
+    function findCounterLeaf() {
+        const walker = document.createTreeWalker(document.body,
+            NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+                acceptNode(node) {
+                    if (node.nodeType === 1) {
+                        return node.matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+                    }
+                    return /viewed/i.test(node.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+                }
+            });
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            let el = n.parentElement;
+            while (el && el !== document.body) {
+                const text = el.textContent || '';
+                if (text.length > 80) break;
+                if (ZR.PATTERNS.filesViewed.test(text)) return el;
+                el = el.parentElement;
+            }
         }
+        return null;
+    }
+
+    // The block holding GitHub's counter text and its progress bar: the counter's
+    // element, widened only while its parent holds exactly the same text (so we
+    // stop before the row that also has "Review changes").
+    function githubCounterBlock() {
+        const leaf = findCounterLeaf();
         if (!leaf) return null;
         const norm = (el) => (el.textContent || '').replace(/\s+/g, '');
         let block = leaf;
-        while (block.parentElement && block.parentElement !== scope &&
+        while (block.parentElement && block.parentElement !== document.body &&
                norm(block.parentElement) === norm(block) &&
                !block.parentElement.matches(ZR.SEL.barSlotClassic)) {
             block = block.parentElement;
@@ -50,12 +71,16 @@ ZR.bar = (function () {
     }
 
     let cachedBlock = null;
+    let lastMiss = 0;
 
     function mount() {
         if (!root) build();
         // Already sitting right before GitHub's counter: nothing to do.
         if (cachedBlock && cachedBlock.isConnected && root.nextElementSibling === cachedBlock) return;
+        // No counter on the last look (e.g. the new view): don't rescan on every render.
+        if (!cachedBlock && root.isConnected && Date.now() - lastMiss < 2000) return;
         const block = cachedBlock = githubCounterBlock();
+        if (!block) lastMiss = Date.now();
         if (block && block.parentElement) {
             place('inline', block.parentElement, block);
             return;
